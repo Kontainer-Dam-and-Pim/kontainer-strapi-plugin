@@ -15,10 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
-      # OIDC trusted publishing needs npm >= 11.5.1; node 20 ships ~10.x.
-      - run: npm install -g npm@latest
+      - run: npm --version | awk -F. '$1 < 11 || ($1 == 11 && ($2 < 5 || ($2 == 5 && $3 < 1))) { print "npm " $0 " is older than 11.5.1, which trusted publishing needs"; exit 1 }'
       - run: npm ci
       # prepublishOnly runs the build; dist is what gets published.
       # Auth via OIDC trusted publishing (no token); provenance is automatic.
