@@ -30,8 +30,8 @@ const Settings = () => {
   const validationSeq = React.useRef(0);
 
   React.useEffect(() => {
-    get('/kontainer/settings')
-      .then(({ data }: { data: { url: string; fileUrl: string; token: string } }) => {
+    get<{ url: string; fileUrl: string; token: string }>('/kontainer/settings')
+      .then(({ data }) => {
         setUrl(data.url);
         setFileUrl(data.fileUrl);
         setToken(data.token);
@@ -51,8 +51,10 @@ const Settings = () => {
     }
     setValidation({ status: 'checking' });
     const timer = setTimeout(() => {
-      get('/kontainer/settings/validate', { params: { url: trimmed } })
-        .then(({ data }: { data: { valid: boolean; reason?: string } }) => {
+      get<{ valid: boolean; reason?: string }>('/kontainer/settings/validate', {
+        params: { url: trimmed },
+      })
+        .then(({ data }) => {
           if (seq !== validationSeq.current) return; // stale response
           setValidation(
             data.valid

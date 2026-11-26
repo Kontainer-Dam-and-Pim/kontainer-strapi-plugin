@@ -62,8 +62,8 @@ const KontainerMediaInput = React.forwardRef<HTMLButtonElement, InputProps>(
 
     React.useEffect(() => {
       let mounted = true;
-      get('/kontainer/config')
-        .then(({ data }: { data: { url?: string } }) => {
+      get<{ url?: string }>('/kontainer/config')
+        .then(({ data }) => {
           if (mounted) setKontainerUrl((data.url ?? '').replace(/\/+$/, ''));
         })
         .catch(() => {
